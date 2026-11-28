@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Hisobchi — oylik to‘lovlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Hisobchi bosh sahifa">
+        <span class="brand-mark">H</span>
+        <span>hisobchi<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">ISH JOYI</div>
+      <div class="workspace">
+        <span class="workspace-icon">◆</span>
+        <span><strong>Mening biznesim</strong><small>Shaxsiy hisob</small></span>
+        <span class="workspace-chevron">⌄</span>
+      </div>
+      <div class="nav-label">ASOSIY</div>
+      <nav class="navigation" aria-label="Asosiy menyu">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Umumiy ko‘rinish</a>
+        <a class="nav-item" href="#transactions"><span class="nav-icon">⇄</span> Kirim-chiqim</a>
+        <a class="nav-item" href="#reports"><span class="nav-icon">▥</span> Hisobotlar</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon">?</span>
+          <strong>Yordam kerakmi?</strong>
+          <p>Hisob-kitoblarni boshqarish bo‘yicha maslahatlar.</p>
+          <a href="#transactions">Boshlash <span>→</span></a>
+        </div>
+        <div class="profile">
+          <div class="avatar">M</div>
+          <span><strong>Foydalanuvchi</strong><small>Administrator</small></span>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Asosiy</span><span class="crumb-divider">/</span><strong>Umumiy ko‘rinish</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button notification-button" type="button" aria-label="Bildirishnomalar">♧<i></i></button>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">MOLIYAVIY NAZORAT</p>
+          <h1>Umumiy ko‘rinish <span class="wave">✦</span></h1>
+          <p class="page-subtitle">Oylik to‘lovlar va xarajatlaringizni bir joyda boshqaring.</p>
+        </div>
+        <button class="primary-button" id="addTransactionButton" type="button"><span>＋</span> Yangi yozuv</button>
+      </section>
+
+      <section class="summary-grid" aria-label="Oylik ko‘rsatkichlar">
+        <article class="summary-card balance-card">
+          <div class="card-topline"><span>Jami balans</span><span class="metric-icon balance-icon">◈</span></div>
+          <strong class="metric-value" id="balanceValue">0 so‘m</strong>
+          <div class="metric-foot"><span class="metric-period" id="balancePeriod">Shu oy</span><span class="neutral-pill">Kirim − chiqim</span></div>
+          <div class="balance-decoration"></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-topline"><span>Jami kirim</span><span class="metric-icon income-icon">↙</span></div>
+          <strong class="metric-value" id="incomeValue">0 so‘m</strong>
+          <div class="metric-foot"><span class="metric-period">Oylik to‘lovlar va boshqa tushumlar</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-topline"><span>Jami chiqim</span><span class="metric-icon expense-icon">↗</span></div>
+          <strong class="metric-value" id="expenseValue">0 so‘m</strong>
+          <div class="metric-foot"><span class="metric-period">Xarajatlar va to‘lovlar</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-topline"><span>Yozuvlar soni</span><span class="metric-icon count-icon">▤</span></div>
+          <strong class="metric-value" id="transactionCount">0</strong>
+          <div class="metric-foot"><span class="metric-period">Tanlangan oy uchun</span></div>
+        </article>
+      </section>
+
+      <section class="charts-grid" id="reports" aria-label="Moliyaviy diagrammalar">
+        <article class="panel trend-panel">
+          <div class="panel-heading">
+            <div><h2>Kirim va chiqim</h2><p>Oxirgi 6 oy bo‘yicha taqqoslash</p></div>
+            <div class="chart-legend"><span><i class="legend-dot income-dot"></i>Kirim</span><span><i class="legend-dot expense-dot"></i>Chiqim</span></div>
+          </div>
+          <div class="trend-chart" id="trendChart" role="img" aria-label="Oxirgi olti oy kirim va chiqim diagrammasi"></div>
+        </article>
+        <article class="panel category-panel">
+          <div class="panel-heading">
+            <div><h2>Kategoriyalar</h2><p id="categoryCaption">Shu oydagi chiqimlar</p></div>
+            <span class="category-menu" aria-hidden="true">•••</span>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut-chart" id="categoryChart" role="img" aria-label="Chiqim kategoriyalari diagrammasi">
+              <div class="donut-center"><strong id="categoryTotal">0</strong><span>so‘m chiqim</span></div>
+            </div>
+          </div>
+          <div class="category-legend" id="categoryLegend"></div>
+        </article>
+      </section>
+
+      <section class="savings-grid" aria-label="Jamg‘arma va tejash tavsiyalari">
+        <article class="panel savings-panel">
+          <div class="savings-heading">
+            <div class="savings-icon">✦</div>
+            <div><h2>Jamg‘arma maqsadi</h2><p>Pul yig‘ishni reja bilan boshlang</p></div>
+            <button class="goal-edit-button" id="editSavingsGoalButton" type="button" aria-label="Jamg‘arma maqsadini belgilash">✎</button>
+          </div>
+          <div class="savings-amounts">
+            <div><span>Yig‘ilgan</span><strong id="savedAmount">0 so‘m</strong></div>
+            <div class="goal-amount"><span>Maqsad</span><strong id="goalAmount">Belgilanmagan</strong></div>
+          </div>
+          <div class="savings-progress-track" role="progressbar" id="savingsProgress" aria-label="Jamg‘arma maqsadi bajarilishi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="savings-progress-fill" id="savingsProgressFill"></span>
+          </div>
+          <div class="savings-progress-caption"><span id="savingsProgressText">Maqsad belgilang</span><span id="savingsPercent">0%</span></div>
+          <div class="savings-actions">
+            <button class="primary-button savings-add-button" id="addSavingsButton" type="button">＋ Jamg‘armaga pul qo‘shish</button>
+            <button class="goal-link-button" id="setSavingsGoalButton" type="button">Maqsadni belgilash</button>
+          </div>
+          <p class="savings-note">Jamg‘armaga ajratilgan pul chiqimlar jadvalida ham ko‘rinadi.</p>
+        </article>
+        <article class="panel tip-panel">
+          <div class="tip-heading"><span class="tip-icon">↗</span><div><h2>Ko‘proq tejash uchun</h2><p>Tanlangan oy xarajatlari asosida</p></div></div>
+          <p class="tip-message" id="savingsTip">Xarajatlaringizni yozib boring — qaysi yo‘nalishda tejash mumkinligini birga aniqlaymiz.</p>
+          <div class="tip-callout"><span>✓</span><span>Kirim tushgan kuni uning 10% ini jamg‘armaga ajrating.</span></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="table-heading">
+          <div><h2>So‘nggi yozuvlar</h2><p>Kirim va chiqimlaringiz tarixi</p></div>
+          <div class="table-actions">
+            <label class="month-select-wrap"><span class="sr-only">Oyni tanlang</span><select id="monthFilter" aria-label="Oyni tanlang"></select><span class="select-chevron">⌄</span></label>
+            <label class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Qidirish..." aria-label="Yozuvlarni qidirish"></label>
+            <button class="filter-button" id="typeFilterButton" type="button" aria-expanded="false"><span>☷</span> Filtr <b>⌄</b></button>
+            <div class="filter-menu hidden" id="typeFilterMenu">
+              <button type="button" data-type="all">Barchasi</button>
+              <button type="button" data-type="income">Faqat kirim</button>
+              <button type="button" data-type="expense">Faqat chiqim</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>FOYDALANUVCHI / NOMI</th><th>KATEGORIYA</th><th>SANA</th><th>IZOH</th><th class="amount-heading">SUMMA</th><th></th></tr></thead>
+            <tbody id="transactionRows"></tbody>
+          </table>
+          <div class="empty-state hidden" id="emptyState">
+            <span class="empty-icon">▤</span>
+            <strong id="emptyTitle">Hozircha yozuvlar yo‘q</strong>
+            <p id="emptyDescription">Birinchi kirim yoki chiqimni qo‘shib, hisob-kitobni boshlang.</p>
+            <button class="text-button" id="emptyAddButton" type="button">＋ Yozuv qo‘shish</button>
+          </div>
+        </div>
+        <div class="table-footer"><span id="resultCount">0 ta yozuv</span><span class="storage-note"><i></i> Ma’lumotlar ushbu qurilmada saqlanadi</span></div>
+      </section>
+      <footer class="page-footer">Hisobchi <span>·</span> Oylik moliyaviy hisobingiz</footer>
+    </main>
+  </div>
+
+  <dialog class="transaction-dialog" id="transactionDialog" aria-labelledby="dialogTitle">
+    <form id="transactionForm">
+      <div class="dialog-heading">
+        <div><p class="eyebrow" id="transactionEyebrow">YANGI MA’LUMOT</p><h2 id="dialogTitle">Yozuv qo‘shish</h2></div>
+        <button class="close-button" id="closeDialogButton" type="button" aria-label="Yopish">×</button>
+      </div>
+      <div class="type-switch" role="group" aria-label="Yozuv turi">
+        <button class="type-option selected" type="button" data-value="income"><span>↙</span> Kirim</button>
+        <button class="type-option" type="button" data-value="expense"><span>↗</span> Chiqim</button>
+      </div>
+      <input id="transactionType" name="type" type="hidden" value="income">
+      <label class="field-label" id="transactionNameLabel" for="transactionName">Foydalanuvchi yoki nomi</label>
+      <input class="form-input" id="transactionName" name="name" type="text" placeholder="Masalan, Ali Valiyev" maxlength="60" required>
+      <div class="form-row">
+        <div class="form-field"><label class="field-label" for="transactionCategory">Kategoriya</label><select class="form-input" id="transactionCategory" name="category" required></select></div>
+        <div class="form-field"><label class="field-label" for="transactionAmount">Summa (so‘m)</label><input class="form-input" id="transactionAmount" name="amount" type="number" min="1" step="1" placeholder="150 000" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label class="field-label" for="transactionDate">Sana</label><input class="form-input" id="transactionDate" name="date" type="date" required></div>
+        <div class="form-field"><label class="field-label" for="transactionNote">Izoh <span>(ixtiyoriy)</span></label><input class="form-input" id="transactionNote" name="note" type="text" placeholder="Qisqacha izoh" maxlength="120"></div>
+      </div>
+      <div class="dialog-error" id="dialogError" role="alert"></div>
+      <div class="dialog-actions"><button class="cancel-button" id="cancelDialogButton" type="button">Bekor qilish</button><button class="primary-button submit-button" type="submit">Saqlash <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="transaction-dialog goal-dialog" id="savingsGoalDialog" aria-labelledby="goalDialogTitle">
+    <form id="savingsGoalForm">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">JAMG‘ARMA REJASI</p><h2 id="goalDialogTitle">Maqsadni belgilang</h2></div>
+        <button class="close-button" id="closeGoalDialogButton" type="button" aria-label="Yopish">×</button>
+      </div>
+      <label class="field-label" for="savingsGoalInput">Yig‘moqchi bo‘lgan summa (so‘m)</label>
+      <input class="form-input" id="savingsGoalInput" type="number" min="1" step="1" placeholder="5 000 000" required>
+      <p class="goal-hint">Maqsadni istalgan vaqtda o‘zgartirishingiz mumkin.</p>
+      <div class="dialog-error" id="goalDialogError" role="alert"></div>
+      <div class="dialog-actions"><button class="cancel-button" id="cancelGoalDialogButton" type="button">Bekor qilish</button><button class="primary-button submit-button" type="submit">Saqlash <span>→</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
